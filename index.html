@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윤서의 영국 수학여행 도우미</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .header h1:hover {
+            transform: scale(1.05);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .time-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .time-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .time-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .time-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .time-card .time {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .time-card .date {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .currency-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .currency-input {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e1e5f7;
+            transition: all 0.3s ease;
+        }
+
+        .currency-input:focus-within {
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .currency-input label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .currency-input input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            background: white;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .currency-input input:focus {
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1), 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .result {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-top: 10px;
+            font-weight: 600;
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .exchange-rate {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .mom-advice {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .mom-icon {
+            font-size: 1.5rem;
+        }
+
+        .advice-text {
+            flex: 1;
+            font-size: 1.1rem;
+            color: #2d3436;
+            font-weight: 600;
+            line-height: 1.4;
+            transition: opacity 0.3s ease;
+        }
+
+        .refresh-btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .refresh-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: rotate(180deg);
+        }
+
+        .flags {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        /* 모달 스타일 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5f7;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .modal-btn.cancel {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 2px solid #e9ecef;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #e9ecef;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .time-display {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .currency-section {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .time-card .time {
+                font-size: 1.6rem;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .section h2 {
+                font-size: 1.2rem;
+            }
+
+            .time-card .time {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 id="app-title">🇬🇧 윤서의 영국 수학여행 도우미 🇰🇷</h1>
+            <p>시간과 돈, 이제 헷갈리지 마세요!</p>
+        </header>
+
+        <main class="main-content">
+            <section class="section">
+                <h2><span>🕐</span>시간 변환</h2>
+                <div class="time-display">
+                    <div class="time-card">
+                        <h3><span class="flags">🇰🇷</span>한국 시간</h3>
+                        <div class="time" id="korea-time">--:--:--</div>
+                        <div class="date" id="korea-date">----년 --월 --일</div>
+                    </div>
+                    <div class="time-card">
+                        <h3><span class="flags">🇬🇧</span>영국 시간</h3>
+                        <div class="time" id="uk-time">--:--:--</div>
+                        <div class="date" id="uk-date">----년 --월 --일</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2><span>💱</span>환율 계산기</h2>
+                <div class="exchange-rate">
+                    <span class="flags">💷</span>
+                    현재 환율: 1 GBP = 1,882 KRW (약 1,900 KRW)
+                    <span class="flags">💴</span>
+                </div>
+                <div class="currency-section">
+                    <div class="currency-input">
+                        <label for="krw-input"><span class="flags">🇰🇷</span>원화 (KRW)</label>
+                        <input type="number" id="krw-input" placeholder="금액을 입력하세요">
+                        <div class="result" id="krw-result">= 0 GBP</div>
+                    </div>
+                    <div class="currency-input">
+                        <label for="gbp-input"><span class="flags">🇬🇧</span>파운드 (GBP)</label>
+                        <input type="number" id="gbp-input" placeholder="금액을 입력하세요">
+                        <div class="result" id="gbp-result">= 0 KRW</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2><span>👩‍👧</span>엄마의 잔소리</h2>
+                <div class="mom-advice">
+                    <span class="mom-icon">💝</span>
+                    <span class="advice-text" id="advice-text">윤서야, 즐거운 여행 되길!</span>
+                    <button class="refresh-btn" onclick="showRandomAdvice()">🔄</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 이름 변경 모달 -->
+    <div id="nameModal" class="modal">
+        <div class="modal-content">
+            <h3>🎒 누구의 여행인가요?</h3>
+            <input type="text" id="nameInput" placeholder="이름을 입력해주세요" maxlength="10">
+            <div class="modal-buttons">
+                <button class="modal-btn cancel" onclick="closeModal()">취소</button>
+                <button class="modal-btn confirm" onclick="saveName()">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 전역 변수들
+        const exchangeRate = 1900; // 1 GBP = 1900 KRW
+        
+        const momAdvices = [
+            "윤서야, 양치는 매일 꼭 해라! 🦷",
+            "젤리는 조금만 사 먹어라~ 🍬",
+            "재밌게 놀아라! 하지만 안전하게! 🎉",
+            "밥은 꼬박꼬박 챙겨 먹고 다녀라 🍽️",
+            "감기 걸리지 말고, 옷 따뜻하게 입어라 🧥",
+            "친구들이랑 사이좋게 지내렴 👫",
+            "사진 많이 찍어서 보여줘! 📸",
+            "늦게 자지 말고 일찍 일찍 자거라 😴",
+            "돈 계산 잘하고, 바가지 쓰지 마라 💰",
+            "엄마 아빠 생각날 때 연락해라 📞",
+            "길 잃어버리지 말고 조심해서 다녀라 🗺️",
+            "선생님 말씀 잘 듣고 단체행동 해라 👨‍🏫",
+            "기념품은 저렴한 걸로만 사와라 🎁",
+            "물 많이 마시고 건강 챙겨라 💧",
+            "영어 공부도 되고 좋겠다~ 📚"
+        ];
+
+        // 시간 업데이트 함수
+        function updateTime() {
+            const now = new Date();
+            
+            // 한국 시간
+            const koreaTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Seoul"}));
+            document.getElementById('korea-time').textContent = koreaTime.toLocaleTimeString('ko-KR', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            });
+            document.getElementById('korea-date').textContent = koreaTime.toLocaleDateString('ko-KR', {
+                year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
+            });
+            
+            // 영국 시간
+            const ukTime = new Date(now.toLocaleString("en-US", {timeZone: "Europe/London"}));
+            document.getElementById('uk-time').textContent = ukTime.toLocaleTimeString('en-GB', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+            });
+            document.getElementById('uk-date').textContent = ukTime.toLocaleDateString('ko-KR', {
+                year: 'numeric', month: 'long', day: 'numeric', weekday: 'short'
+            });
+        }
+
+        // 환율 계산 함수
+        function convertKRWToGBP(krw) {
+            return (krw / exchangeRate).toFixed(2);
+        }
+        
+        function convertGBPToKRW(gbp) {
+            return (gbp * exchangeRate).toLocaleString('ko-KR');
+        }
+
+        // 잔소리 함수
+        function showRandomAdvice() {
+            const randomIndex = Math.floor(Math.random() * momAdvices.length);
+            const adviceElement = document.getElementById('advice-text');
+            
+            adviceElement.style.opacity = '0';
+            setTimeout(() => {
+                adviceElement.textContent = momAdvices[randomIndex];
+                adviceElement.style.opacity = '1';
+            }, 200);
+        }
+
+        // 이름 관리 함수들
+        function loadUserName() {
+            try {
+                const savedName = localStorage.getItem('ukTripUserName');
+                if (savedName) {
+                    updateAppTitle(savedName);
+                }
+            } catch (e) {
+                console.log('로컬스토리지를 사용할 수 없습니다.');
+            }
+        }
+
+        function updateAppTitle(name) {
+            document.getElementById('app-title').textContent = `🇬🇧 ${name}의 영국 수학여행 도우미 🇰🇷`;
+        }
+
+        function changeName() {
+            const modal = document.getElementById('nameModal');
+            const nameInput = document.getElementById('nameInput');
+            
+            try {
+                const currentName = localStorage.getItem('ukTripUserName') || '';
+                nameInput.value = currentName;
+            } catch (e) {
+                nameInput.value = '';
+            }
+            
+            modal.style.display = 'block';
+            setTimeout(() => {
+                modal.classList.add('show');
+                nameInput.focus();
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('nameModal');
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        function saveName() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+            
+            if (name) {
+                try {
+                    localStorage.setItem('ukTripUserName', name);
+                } catch (e) {
+                    console.log('로컬스토리지에 저장할 수 없습니다.');
+                }
+                updateAppTitle(name);
+                closeModal();
+            } else {
+                alert('이름을 입력해주세요!');
+                nameInput.focus();
+            }
+        }
+
+        // 페이지 초기화
+        window.onload = function() {
+            // 제목 클릭 이벤트
+            document.getElementById('app-title').onclick = changeName;
+            
+            // 환율 계산 이벤트
+            document.getElementById('krw-input').oninput = function(e) {
+                const krwValue = parseFloat(e.target.value) || 0;
+                const gbpValue = convertKRWToGBP(krwValue);
+                document.getElementById('krw-result').textContent = `= ${gbpValue} GBP`;
+                
+                if (krwValue > 0) {
+                    document.getElementById('gbp-input').value = '';
+                    document.getElementById('gbp-result').textContent = '= 0 KRW';
+                }
+            };
+            
+            document.getElementById('gbp-input').oninput = function(e) {
+                const gbpValue = parseFloat(e.target.value) || 0;
+                const krwValue = convertGBPToKRW(gbpValue);
+                document.getElementById('gbp-result').textContent = `= ${krwValue} KRW`;
+                
+                if (gbpValue > 0) {
+                    document.getElementById('krw-input').value = '';
+                    document.getElementById('krw-result').textContent = '= 0 GBP';
+                }
+            };
+
+            // 이름 입력 Enter 키 이벤트
+            document.getElementById('nameInput').onkeypress = function(e) {
+                if (e.key === 'Enter') {
+                    saveName();
+                }
+            };
+
+            // 모달 외부 클릭 이벤트
+            document.getElementById('nameModal').onclick = function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            };
+            
+            // 초기 실행
+            loadUserName();
+            updateTime();
+            setInterval(updateTime, 1000);
+            showRandomAdvice();
+        };
+    </script>
+</body>
+</html>
